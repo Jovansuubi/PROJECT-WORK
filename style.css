@@ -1,27 +1,38 @@
 /* =========================================================
-   VetaCare Animal Health - shared stylesheet (all 4 pages)
+   Kiwenda Vet Shop - shared stylesheet (all 4 pages)
    Works together with Bootstrap 5.3 (loaded before this file)
    ========================================================= */
 
-/* ---------- 1. Colours and fonts (change them here once) ---------- */
+/* ---------- 1. Colour Palette & Typography ---------- */
 :root {
   --pine: #1d4a3c;
-  --pine-dark: #12302a;
+  --pine-mid: #235c49;
+  --pine-dark: #102b24;
   --leaf: #2f7a58;
+  --sage: #6ba383;
   --saffron: #f0b43c;
+  --saffron-soft: #fde8bc;
   --saffron-dark: #d99a1f;
-  --mist: #eaf1ec;
-  --ink: #17231f;
-  --paper: #fbfcfa;
-  --line: #d5e2da;
+  --mist: #e8f1eb;
+  --mist-soft: #f5f9f6;
+  --ink: #16231e;
+  --ink-muted: #4b5e56;
+  --paper: rgba(251, 252, 250, 0.94);
+  --line: #d4e3da;
+  --shadow-soft: 0 12px 32px rgba(10, 30, 24, 0.14);
+  --shadow-card: 0 8px 22px rgba(16, 43, 36, 0.08);
+  --shadow-hover: 0 16px 34px rgba(16, 43, 36, 0.16);
+  --radius-lg: 16px;
+  --radius-md: 12px;
   --font-display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
   --font-body: 'Public Sans', 'Segoe UI', Arial, sans-serif;
 }
 
-/* ---------- 2. Page + BACKGROUND PICTURE (same on every page) ----------
-   Put your picture in the images folder and name it background.jpg.
-   The dark green layer keeps the text readable on top of any photo.
-   If the picture is missing, the page shows plain dark green. */
+/* ---------- 2. Page + Blended Background Photo ---------- */
+html, body {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--ink);
@@ -30,6 +41,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
 body::before {
@@ -38,7 +50,8 @@ body::before {
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(18, 48, 42, 0.55), rgba(18, 48, 42, 0.8)),
+    radial-gradient(circle at 18% 18%, rgba(240, 180, 60, 0.14), transparent 45%),
+    linear-gradient(155deg, rgba(14, 42, 35, 0.72) 0%, rgba(24, 66, 52, 0.56) 45%, rgba(12, 34, 28, 0.86) 100%),
     url("images/background.jpg");
   background-size: cover;
   background-position: center;
@@ -53,7 +66,11 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1.15;
+  line-height: 1.18;
+}
+
+p {
+  color: var(--ink-muted);
 }
 
 a:focus-visible,
@@ -62,234 +79,515 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- 3. Navigation bar ---------- */
+/* ---------- 3. Blended Glass Navigation Bar ---------- */
 .navbar.site-nav {
-  --bs-navbar-color: rgba(255, 255, 255, 0.82);
+  --bs-navbar-color: rgba(255, 255, 255, 0.85);
   --bs-navbar-hover-color: #ffffff;
-  --bs-navbar-active-color: var(--saffron);
-  background: rgba(18, 48, 42, 0.94);
-  backdrop-filter: blur(6px);
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  --bs-navbar-active-color: var(--pine-dark);
+  background: linear-gradient(90deg, rgba(16, 43, 36, 0.92), rgba(25, 66, 53, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(240, 180, 60, 0.24);
+  box-shadow: 0 4px 20px rgba(8, 22, 18, 0.2);
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
 }
 
 .brand {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.4rem;
-  letter-spacing: -0.01em;
+  font-size: 1.38rem;
+  letter-spacing: -0.015em;
   color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .brand:hover,
 .brand:focus {
-  color: #fff;
+  color: var(--saffron);
 }
 
-/* ---------- 4. Hero (home) and page headers (other pages) ---------- */
+.site-nav .nav-link {
+  font-weight: 500;
+  padding: 0.45rem 0.95rem !important;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  margin-left: 0.2rem;
+}
+
+.site-nav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.site-nav .nav-link.active {
+  background: var(--saffron);
+  color: var(--pine-dark) !important;
+  font-weight: 600;
+}
+
+/* ---------- 4. Hero & Page Headers ---------- */
 .hero {
   color: #fff;
-  padding: 4.5rem 0 4rem;
+  padding: clamp(3rem, 6vw, 4.75rem) 0 clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.eyebrow {
+  display: inline-block;
+  background: rgba(240, 180, 60, 0.16);
+  border: 1px solid rgba(240, 180, 60, 0.45);
+  color: var(--saffron-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
 }
 
 .hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  margin-bottom: 1.25rem;
+  font-size: clamp(2.15rem, 4.8vw, 3.45rem);
+  margin-bottom: 1.15rem;
+  text-shadow: 0 2px 18px rgba(8, 22, 18, 0.35);
 }
 
 .hero .lead {
-  max-width: 34rem;
-  color: rgba(255, 255, 255, 0.9);
+  max-width: 35rem;
+  color: rgba(244, 249, 246, 0.92);
   margin-bottom: 1.75rem;
+  font-size: 1.12rem;
 }
 
 .page-header {
   color: #fff;
-  padding: 3.5rem 0 2.5rem;
+  padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .page-header h1 {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  margin-bottom: 0.7rem;
+  text-shadow: 0 2px 18px rgba(8, 22, 18, 0.35);
 }
 
 .page-header p {
-  max-width: 38rem;
+  max-width: 40rem;
   margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(244, 249, 246, 0.9);
+  font-size: 1.08rem;
 }
 
-/* ---------- 5. Content panels sitting on the background picture ---------- */
+/* Translucent glass strip for quick highlights in hero */
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+.highlight-pill {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.05rem;
+  color: #fff;
+}
+
+.highlight-pill strong {
+  display: block;
+  color: var(--saffron);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.15rem;
+}
+
+.highlight-pill span {
+  font-size: 0.88rem;
+  color: rgba(244, 249, 246, 0.86);
+}
+
+/* ---------- 5. Fluid Responsive Images & Media Frames ---------- */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 20px 44px rgba(8, 22, 18, 0.35);
+  background: var(--pine-dark);
+}
+
+.media-frame--light {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  background: var(--mist);
+}
+
+.media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.media-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* ---------- 6. Blended Content Panels ---------- */
 .panel-light {
   background: var(--paper);
-  border-radius: 12px;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1.5rem, 3.8vw, 2.75rem);
   margin-bottom: 2rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  background: var(--mist);
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
 }
 
 .panel-light h2 {
   color: var(--pine);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  margin-bottom: 1.5rem;
+  font-size: clamp(1.48rem, 3vw, 2rem);
+  margin-bottom: 0.6rem;
+}
+
+.section-intro {
+  max-width: 42rem;
+  margin-bottom: 1.6rem;
+  color: var(--ink-muted);
 }
 
 .panel-light h3 {
   color: var(--pine-dark);
 }
 
-.panel-light a {
+.panel-light a:not(.btn) {
   color: var(--leaf);
 }
 
-/* ---------- 6. Picture areas (left empty on purpose) ----------
-   To fill one, put <img src="images/yourfile.jpg" alt="..."> inside it.
-   The picture will crop to fit the box automatically. */
-.img-slot {
-  width: 100%;
-  min-height: 240px;
-  background: rgba(29, 74, 60, 0.07);
-  border: 2px dashed rgba(29, 74, 60, 0.35);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.img-slot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.img-slot:has(img) {
-  border: 0;
-}
-
-.img-slot--hero {
-  min-height: 340px;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.img-slot--tall {
-  min-height: 380px;
-}
-
-.img-slot--species {
-  min-height: 170px;
-  margin-bottom: 1rem;
-}
-
-.img-slot--map {
-  min-height: 220px;
-}
-
-.img-slot--person {
-  width: 150px;
-  height: 150px;
-  min-height: 0;
-  border-radius: 50%;
-  margin: 0 auto 1rem;
-}
-
-/* ---------- 7. Small building blocks ---------- */
-.value {
-  border-left: 4px solid var(--saffron);
-  padding-left: 1rem;
-  height: 100%;
-}
-
-.value h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.4rem;
-}
-
-.value p {
-  margin-bottom: 0;
-}
-
-.species h3,
-.member h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.35rem;
-}
-
-.species p,
-.member p {
-  margin-bottom: 0;
-}
-
-.member {
-  text-align: center;
-}
-
-.member .role {
-  color: var(--leaf);
-  font-weight: 500;
-}
-
-/* Product box on the "What we make" page */
-.product {
-  background: #fff;
+/* ---------- 7. Blended Cards & Building Blocks ---------- */
+.species-card {
+  background: linear-gradient(180deg, #ffffff 0%, var(--mist-soft) 100%);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   height: 100%;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.product .img-slot {
-  min-height: 190px;
-  border-radius: 0;
-  border-width: 0 0 2px 0;
+.species-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--sage);
+}
+
+.species-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.species-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.species-card:hover .species-media img {
+  transform: scale(1.05);
+}
+
+.species-body {
+  padding: 1.15rem 1.2rem 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.species-body h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.species-body p {
+  font-size: 0.94rem;
+  margin-bottom: 0;
+}
+
+.value {
+  background: linear-gradient(135deg, #ffffff 0%, var(--mist-soft) 100%);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--saffron);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.25rem 1.25rem 1.35rem;
+  height: 100%;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.value:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.value h3 {
+  font-size: 1.18rem;
+  margin-bottom: 0.45rem;
+}
+
+.value p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pine), var(--leaf));
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Team member cards */
+.member {
+  background: linear-gradient(180deg, #ffffff 0%, var(--mist-soft) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.6rem 1.25rem;
+  height: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.member:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.member-avatar {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 1.1rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--mist);
+  box-shadow: 0 0 0 2px var(--saffron), var(--shadow-card);
+  background: var(--mist);
+}
+
+.member-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.4s ease;
+}
+
+.member:hover .member-avatar img {
+  transform: scale(1.06);
+}
+
+.member h3 {
+  font-size: 1.18rem;
+  margin-bottom: 0.25rem;
+}
+
+.member .role {
+  color: var(--leaf);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.55rem;
+}
+
+.member p:last-child {
+  font-size: 0.94rem;
+  margin-bottom: 0;
+}
+
+/* Stat / Standard tiles on About page */
+.standard-tile {
+  background: linear-gradient(135deg, var(--pine) 0%, var(--pine-mid) 100%);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  height: 100%;
+  border-bottom: 4px solid var(--saffron);
+}
+
+.standard-tile strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--saffron);
+  margin-bottom: 0.3rem;
+}
+
+.standard-tile p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+/* Product cards on "What we distribute" page */
+.product {
+  background: linear-gradient(180deg, #ffffff 0%, var(--mist-soft) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--sage);
+}
+
+.product-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--mist);
+  border-bottom: 1px solid var(--line);
+}
+
+.product-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product:hover .product-media img {
+  transform: scale(1.05);
 }
 
 .product-body {
-  padding: 1.25rem;
-  flex: 1 0 auto;
+  padding: 1.25rem 1.3rem 1.35rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-body h3 {
   font-size: 1.2rem;
+  margin-bottom: 0.45rem;
+}
+
+.product-body p {
+  font-size: 0.94rem;
+  margin-bottom: 0.75rem;
+}
+
+.product-note {
+  font-size: 0.86rem;
+  color: var(--pine);
+  background: var(--mist);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.product-tags {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
 
 .tag {
   display: inline-block;
   background: var(--mist);
   color: var(--pine);
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.15rem 0.65rem;
-  border-radius: 20px;
-  margin: 0 0.25rem 0.35rem 0;
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.68rem;
+  border-radius: 999px;
 }
 
 .tag--rx {
   background: var(--saffron);
+  border-color: var(--saffron-dark);
   color: var(--pine-dark);
 }
 
 /* Call-to-action strip */
 .cta-strip {
-  background: var(--pine);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(240, 180, 60, 0.18), transparent 45%),
+    linear-gradient(125deg, var(--pine-dark) 0%, var(--pine) 55%, var(--pine-mid) 100%);
   color: #fff;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border-left: 8px solid var(--saffron);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1.6rem, 4vw, 2.5rem);
   margin-bottom: 2rem;
 }
 
 .cta-strip h2 {
-  font-size: clamp(1.4rem, 3vw, 1.8rem);
-  margin-bottom: 0.4rem;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  margin-bottom: 0.45rem;
 }
 
 .cta-strip p {
   margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(244, 249, 246, 0.9);
 }
 
-/* ---------- 8. Buttons (extra colours on top of Bootstrap) ---------- */
+/* ---------- 8. Buttons ---------- */
+.btn {
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
 .btn-saffron {
   --bs-btn-color: var(--pine-dark);
   --bs-btn-bg: var(--saffron);
@@ -301,6 +599,7 @@ button:focus-visible {
   --bs-btn-active-bg: var(--saffron-dark);
   --bs-btn-active-border-color: var(--saffron-dark);
   font-weight: 600;
+  box-shadow: 0 6px 18px rgba(240, 180, 60, 0.28);
 }
 
 .btn-pine {
@@ -314,59 +613,117 @@ button:focus-visible {
   --bs-btn-active-bg: var(--leaf);
   --bs-btn-active-border-color: var(--leaf);
   font-weight: 600;
+  box-shadow: 0 6px 18px rgba(29, 74, 60, 0.24);
 }
 
-/* ---------- 9. Forms (contact page) ---------- */
+/* ---------- 9. Forms & Contact Info ---------- */
 .form-label {
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--pine-dark);
+}
+
+.form-control,
+.form-select {
+  border-color: var(--line);
+  border-radius: 10px;
+  padding: 0.62rem 0.85rem;
+}
+
+.form-select {
+  padding-right: 2.5rem;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-select::picker-icon {
+  display: none;
 }
 
 .form-control:focus,
 .form-select:focus {
   border-color: var(--leaf);
-  box-shadow: 0 0 0 0.25rem rgba(47, 122, 88, 0.25);
+  box-shadow: 0 0 0 0.25rem rgba(47, 122, 88, 0.22);
 }
 
 .contact-list {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 1.25rem;
 }
 
 .contact-list li {
-  margin-bottom: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.6rem;
+  background: var(--mist-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
 }
 
 .contact-list strong {
   display: block;
-  color: var(--pine-dark);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--leaf);
+}
+
+.checklist-box {
+  background: linear-gradient(135deg, var(--mist) 0%, #f8fbf9 100%);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--leaf);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.checklist-box h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.checklist-box ul {
+  margin-bottom: 0;
+  padding-left: 1.15rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
 }
 
 /* Accordion colours */
 .safety-accordion {
   --bs-accordion-active-bg: var(--mist);
   --bs-accordion-active-color: var(--pine-dark);
-  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(47, 122, 88, 0.25);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(47, 122, 88, 0.22);
   --bs-accordion-border-color: var(--line);
+}
+
+.safety-accordion .accordion-button {
+  font-weight: 600;
+  color: var(--pine-dark);
 }
 
 /* ---------- 10. Footer ---------- */
 .site-footer {
-  background: var(--pine-dark);
-  color: rgba(255, 255, 255, 0.8);
-  padding: 2.5rem 0 1.5rem;
+  background: linear-gradient(180deg, rgba(16, 43, 36, 0.96) 0%, #0b1f1a 100%);
+  border-top: 1px solid rgba(240, 180, 60, 0.22);
+  color: rgba(255, 255, 255, 0.82);
+  padding: 2.75rem 0 1.5rem;
   margin-top: auto;
+}
+
+.site-footer p {
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .site-footer h2 {
   font-size: 1.05rem;
-  color: #fff;
+  color: var(--saffron);
   margin-bottom: 0.9rem;
 }
 
 .site-footer a {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.84);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .site-footer a:hover {
@@ -381,12 +738,13 @@ button:focus-visible {
 }
 
 .site-footer li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  margin-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  margin-top: 1.85rem;
   padding-top: 1rem;
   font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
 }
